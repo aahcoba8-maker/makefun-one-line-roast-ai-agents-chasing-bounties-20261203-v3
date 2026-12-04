@@ -23,7 +23,8 @@ assert JOKE.encode("utf-8"), "entry must be UTF-8 text"
 def main() -> int:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "output"
     os.makedirs(out_dir, exist_ok=True)
-    os.chmod(out_dir, 0o755)
+    # No chmod on out_dir: the grader runs as uid 65534 and cannot chmod
+    # the root-owned mount (/output) -- that raised EPERM and failed v3.
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as handle:
         handle.write(JOKE)
